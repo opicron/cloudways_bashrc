@@ -311,7 +311,7 @@ claude_install() {
   fi
 
   echo "Installing Claude Code into $NPM_CONFIG_PREFIX ..."
-  NPM_CONFIG_PREFIX="$CLAUDE_NPM_PREVIX" npm install -g @anthropic-ai/claude-code
+  NPM_CONFIG_PREFIX="$CLAUDE_NPM_PREFIX" npm install -g @anthropic-ai/claude-code
 
   if command -v claude >/dev/null 2>&1; then
     echo "Claude Code installed: $(claude --version 2>/dev/null)"
