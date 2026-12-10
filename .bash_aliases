@@ -294,11 +294,11 @@ getgitbash() {
 # This does NOT auto-install. It only shows a one-time notice if Claude is missing.
 export CLOUDWAYS_TOOLS_DIR="$HOME/private_html/.cloudways-tools"
 export CLAUDE_CONFIG_DIR="$CLOUDWAYS_TOOLS_DIR/claude"
-export NPM_CONFIG_PREFIX="$CLOUDWAYS_TOOLS_DIR/npm-global"
-export PATH="$NPM_CONFIG_PREFIX/bin:$HOME/.local/bin:$PATH"
+CLAUDE_NPM_PREFIX="$CLOUDWAYS_TOOLS_DIR/npm-global"
+export PATH="$CLAUDE_NPM_PREFIX/bin:$HOME/.local/bin:$PATH"
 
 claude_install() {
-  mkdir -p "$CLAUDE_CONFIG_DIR" "$NPM_CONFIG_PREFIX"
+  mkdir -p "$CLAUDE_CONFIG_DIR" "$CLAUDE_NPM_PREFIX"
 
   if command -v claude >/dev/null 2>&1; then
     echo "Claude Code already installed: $(claude --version 2>/dev/null)"
@@ -311,7 +311,7 @@ claude_install() {
   fi
 
   echo "Installing Claude Code into $NPM_CONFIG_PREFIX ..."
-  npm install -g @anthropic-ai/claude-code
+  NPM_CONFIG_PREFIX="$CLAUDE_NPM_PREVIX" npm install -g @anthropic-ai/claude-code
 
   if command -v claude >/dev/null 2>&1; then
     echo "Claude Code installed: $(claude --version 2>/dev/null)"
@@ -335,7 +335,7 @@ claude_notice_once() {
 }
 
 alias claude-install='claude_install'
-alias claude-update='npm update -g @anthropic-ai/claude-code'
+alias claude-update='NPM_CONFIG_PREFIX="$CLAUDE_NPM_PREFIX" npm update -g @anthropic-ai/claude-code'
 alias claude-version='claude --version'
 alias c='claude'
 
