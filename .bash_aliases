@@ -375,3 +375,9 @@ else
   # replace screen with attach
   alias screen='screen -xR'
 fi
+
+# BEGIN ANSIBLE MANAGED BLOCK - nvm
+export NVM_DIR="/home/master/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+# END ANSIBLE MANAGED BLOCK - nvm
